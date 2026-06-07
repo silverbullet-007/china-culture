@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华夏 · 中国历史文化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&family=ZCOOL+XiaoWei&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink-black: #0a0806;
+  --ink-dark: #161310;
+  --charcoal: #2a241e;
+  --vermillion: #c93a2b;
+  --vermillion-soft: #8b2a1f;
+  --gold: #c9a84c;
+  --gold-light: #e8cd7a;
+  --rice-paper: #f0e6d3;
+  --cream: #f5efe3;
+  --text-primary: #e8ddd0;
+  --text-secondary: #a09280;
+  --text-muted: #6b5f52;
+  --section-gap: 120px;
+  --transition-slow: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-medium: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--ink-black);
+  color: var(--text-primary);
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--vermillion); color: var(--rice-paper); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--ink-dark); }
+::-webkit-scrollbar-thumb { background: var(--charcoal); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--vermillion); }
+
+/* ===== NOISE OVERLAY ===== */
+.noise-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 24px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all var(--transition-medium);
+  mix-blend-mode: difference;
+}
+nav.scrolled {
+  background: rgba(10,8,6,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 16px 48px;
+  mix-blend-mode: normal;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.nav-logo {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px; color: var(--rice-paper);
+  text-decoration: none; letter-spacing: 4px;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none; font-size: 14px;
+  letter-spacing: 3px; text-transform: uppercase;
+  transition: color var(--transition-medium);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width var(--transition-medium);
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--ink-black);
+}
+
+.hero-ink {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.hero-ink-layer {
+  position: absolute; border-radius: 50%;
+  filter: blur(60px);
+  animation: inkBloom 12s ease-out infinite alternate;
+}
+.hero-ink-layer:nth-child(1) {
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(201,53,40,0.15) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  animation-delay: 0s;
+}
+.hero-ink-layer:nth-child(2) {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  animation-delay: -4s;
+}
+.hero-ink-layer:nth-child(3) {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,42,31,0.12) 0%, transparent 70%);
+  top: 10%; left: 30%;
+  animation-delay: -8s;
+}
+
+@keyframes inkBloom {
+  0% { transform: translate(0, 0) scale(0.8); opacity: 0.4; }
+  50% { transform: translate(30px, -20px) scale(1.1); opacity: 0.8; }
+  100% { transform: translate(-20px, 30px) scale(0.9); opacity: 0.5; }
+}
+
+/* Calligraphy brushstroke lines */
+.hero-brush {
+  position: absolute;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-brush-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.06), transparent);
+  height: 1px;
+}
+.hero-brush-line:nth-child(1) { top: 20%; left: 5%; width: 40%; }
+.hero-brush-line:nth-child(2) { bottom: 30%; right: 5%; width: 35%; }
+.hero-brush-line:nth-child(3) {
+  top: 50%; left: 0; width: 100%;
+  height: 2px; opacity: 0.15;
+  background: linear-gradient(90deg,
+    transparent 0%, var(--vermillion) 20%,
+    var(--gold) 50%, var(--vermillion) 80%, transparent 100%
+  );
+  filter: blur(1px);
+  animation: brushGlow 4s ease-in-out infinite;
+}
+@keyframes brushGlow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.25; }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  opacity: 0; transform: translateY(40px);
+  animation: heroReveal 1.8s ease forwards 0.3s;
+}
+@keyframes heroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(80px, 18vw, 200px);
+  line-height: 1.1;
+  color: var(--rice-paper);
+  letter-spacing: 20px;
+  text-shadow: 0 0 80px rgba(201,168,76,0.15);
+  animation: titlePulse 6s ease-in-out infinite;
+}
+@keyframes titlePulse {
+  0%, 100% { text-shadow: 0 0 80px rgba(201,168,76,0.15); }
+  50% { text-shadow: 0 0 120px rgba(201,168,76,0.25), 0 0 40px rgba(201,53,40,0.1); }
+}
+
+.hero-sub {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: clamp(18px, 3vw, 32px);
+  color: var(--text-secondary);
+  letter-spacing: 12px;
+  margin-top: 16px;
+  font-weight: 400;
+}
+
+.hero-english {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(14px, 1.8vw, 22px);
+  color: var(--gold);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  margin-top: 24px;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.hero-seal {
+  display: inline-block;
+  margin-top: 48px;
+  width: 64px; height: 64px;
+  border: 2px solid var(--vermillion);
+  color: var(--vermillion);
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 16px;
+  line-height: 64px;
+  text-align: center;
+  transform: rotate(-3deg);
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px;
+  opacity: 0; animation: fadeInUp 1s ease forwards 2s;
+  color: var(--text-muted);
+}
+.scroll-indicator span {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--text-muted), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 0.8; }
+}
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ===== SECTION COMMON ===== */
+section {
+  padding: var(--section-gap) 48px;
+  max-width: 1200px; margin: 0 auto;
+  position: relative;
+}
+
+.section-brush-divider {
+  width: 100%; height: 60px;
+  position: relative; overflow: hidden;
+  margin: 0;
+}
+.section-brush-divider::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%; height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%, var(--vermillion-soft) 15%,
+    var(--gold) 50%, var(--vermillion-soft) 85%, transparent 100%
+  );
+}
+.section-brush-divider::after {
+  content: '◆';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold); font-size: 10px;
+  background: var(--ink-black); padding: 0 16px;
+}
+
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; letter-spacing: 6px;
+  color: var(--vermillion); text-transform: uppercase;
+  margin-bottom: 12px; opacity: 0.7;
+}
+
+.section-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(42px, 7vw, 72px);
+  color: var(--rice-paper);
+  letter-spacing: 6px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.section-desc {
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--text-secondary);
+  max-width: 680px;
+  line-height: 1.9;
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* ===== INTRODUCTION SECTION ===== */
+#intro {
+  padding-top: 100px;
+}
+.intro-quote {
+  font-size: clamp(24px, 4vw, 40px);
+  font-family: 'ZCOOL XiaoWei', serif;
+  color: var(--rice-paper);
+  line-height: 1.6;
+  letter-spacing: 2px;
+  position: relative;
+  padding: 40px 0 40px 40px;
+  border-left: 2px solid var(--vermillion);
+  margin-bottom: 40px;
+}
+.intro-quote cite {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-top: 16px;
+  font-style: italic;
+  letter-spacing: 3px;
+}
+.intro-body {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: start;
+}
+.intro-body p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+.intro-stat {
+  background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, rgba(201,53,40,0.03) 100%);
+  border: 1px solid rgba(201,168,76,0.12);
+  padding: 32px;
+  position: relative;
+}
+.intro-stat::before {
+  content: '「';
+  position: absolute; top: -4px; left: 8px;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 40px; color: var(--gold); opacity: 0.3;
+}
+.intro-stat::after {
+  content: '」';
+  position: absolute; bottom: -24px; right: 8px;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 40px; color: var(--gold); opacity: 0.3;
+}
+.intro-stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; color: var(--vermillion);
+  line-height: 1; font-weight: 600;
+}
+.intro-stat-label {
+  font-size: 14px; color: var(--text-muted);
+  letter-spacing: 2px; margin-top: 8px;
+}
+
+/* ===== DYNASTY TIMELINE ===== */
+#dynasties {
+  max-width: 100%;
+  padding: var(--section-gap) 0;
+  overflow: hidden;
+}
+#dynasties .section-header {
+  padding: 0 48px;
+  max-width: 1200px;
+  margin: 0 auto var(--section-gap);
+}
+
+.timeline-container {
+  position: relative;
+  padding: 20px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  scrollbar-width: none;
+}
+.timeline-container::-webkit-scrollbar { display: none; }
+
+.timeline-track {
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  padding: 0 48px;
+  position: relative;
+  align-items: stretch;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute; top: 50%; left: 48px; right: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateY(-50%);
+  opacity: 0.3;
+}
+
+.dynasty-card {
+  width: 160px;
+  min-height: 320px;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-medium);
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.dynasty-card:hover {
+  background: rgba(201,168,76,0.04);
+  border-color: rgba(201,168,76,0.15);
+}
+.dynasty-card::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: all var(--transition-medium);
+}
+.dynasty-card:hover::before {
+  width: 10px; height: 10px;
+  opacity: 0.8;
+  box-shadow: 0 0 20px rgba(201,168,76,0.3);
+}
+
+.dynasty-card.featured::before {
+  background: var(--vermillion);
+  opacity: 0.8;
+}
+
+.dynasty-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 32px;
+  color: var(--rice-paper);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  transform: translateY(-12px);
+}
+.dynasty-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.dynasty-highlight {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 120px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all var(--transition-medium);
+}
+.dynasty-card:hover .dynasty-highlight {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== INVENTIONS ===== */
+#inventions {
+  max-width: 1200px;
+}
+.inventions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.invention-card {
+  padding: 48px 40px;
+  border: 1px solid rgba(201,168,76,0.08);
+  position: relative;
+  transition: all var(--transition-medium);
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+  overflow: hidden;
+}
+.invention-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 0;
+  background: linear-gradient(to bottom, var(--vermillion), var(--gold));
+  transition: height var(--transition-medium);
+}
+.invention-card:hover::before { height: 100%; }
+.invention-card:hover {
+  border-color: rgba(201,168,76,0.2);
+  transform: translateY(-4px);
+  background: rgba(201,168,76,0.03);
+}
+
+.invention-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: block;
+  filter: grayscale(0.3);
+}
+.invention-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--rice-paper);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.invention-english {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-style: italic;
+}
+.invention-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ===== PHILOSOPHY ===== */
+#philosophy {
+  max-width: 1200px;
+}
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+.philosophy-card {
+  padding: 48px 32px;
+  text-align: center;
+  border-right: 1px solid rgba(201,168,76,0.08);
+  transition: all var(--transition-medium);
+}
+.philosophy-card:last-child { border-right: none; }
+.philosophy-card:hover {
+  background: rgba(255,255,255,0.02);
+}
+.philosophy-symbol {
+  font-size: 48px; margin-bottom: 20px;
+  display: block;
+}
+.philosophy-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 32px;
+  color: var(--rice-paper);
+  margin-bottom: 4px;
+}
+.philosophy-english {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.philosophy-quote {
+  font-size: 18px;
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-style: italic;
+  position: relative;
+  padding: 16px 0;
+}
+.philosophy-quote::before {
+  content: '\201C';
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 40px;
+  color: var(--vermillion);
+  opacity: 0.3;
+  position: absolute; top: -16px; left: 50%;
+  transform: translateX(-50%);
+}
+.philosophy-quote cite {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-style: normal;
+}
+
+/* ===== ARTS ===== */
+#arts {
+  max-width: 100%;
+  padding: var(--section-gap) 0;
+}
+#arts .section-header {
+  padding: 0 48px; max-width: 1200px; margin: 0 auto var(--section-gap);
+}
+
+.arts-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(201,168,76,0.06);
+}
+
+.arts-item {
+  padding: 80px 64px;
+  position: relative;
+  background: var(--ink-black);
+  transition: all var(--transition-medium);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.arts-item:nth-child(1) { grid-column: 1 / 2; }
+.arts-item:nth-child(2) { grid-column: 2 / 3; }
+.arts-item:nth-child(3) { grid-column: 1 / 3; text-align: center; align-items: center; }
+.arts-item:hover {
+  background: var(--ink-dark);
+}
+
+.arts-category {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; color: var(--vermillion);
+  letter-spacing: 5px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.arts-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 42px; color: var(--rice-paper);
+  letter-spacing: 4px; margin-bottom: 8px;
+}
+.arts-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; color: var(--gold); font-style: italic;
+  margin-bottom: 16px;
+}
+.arts-text {
+  font-size: 14px; color: var(--text-secondary);
+  line-height: 1.9; max-width: 400px;
+}
+.arts-item:nth-child(3) .arts-text { max-width: 600px; }
+
+.arts-poem {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px; color: var(--rice-paper);
+  line-height: 2; letter-spacing: 2px;
+  margin: 16px 0;
+}
+.arts-poem-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; color: var(--gold);
+  font-style: italic;
+}
+
+/* ===== HERITAGE ===== */
+#heritage {
+  max-width: 1200px;
+}
+.heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.heritage-card {
+  position: relative;
+  padding: 160px 32px 32px;
+  border: 1px solid rgba(201,168,76,0.08);
+  overflow: hidden;
+  transition: all var(--transition-medium);
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%);
+}
+.heritage-card:hover {
+  border-color: rgba(201,168,76,0.2);
+  transform: translateY(-8px);
+}
+
+.heritage-visual {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 120px;
+  overflow: hidden;
+  opacity: 0.15;
+  display: flex; align-items: center; justify-content: center;
+}
+.heritage-visual svg { width: 100%; height: 100%; }
+
+.heritage-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px; color: var(--rice-paper);
+  letter-spacing: 2px; margin-bottom: 4px;
+}
+.heritage-location {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; color: var(--gold);
+  font-style: italic; margin-bottom: 12px;
+}
+.heritage-desc {
+  font-size: 14px; color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 80px 48px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(201,168,76,0.06);
+  margin-top: 80px;
+}
+.footer-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 36px;
+  color: var(--text-muted);
+  letter-spacing: 8px;
+  margin-bottom: 12px;
+}
+.footer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; color: var(--text-muted);
+  letter-spacing: 3px;
+}
+.footer-divider {
+  width: 40px; height: 1px;
+  background: var(--gold); opacity: 0.3;
+  margin: 24px auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .intro-body { grid-template-columns: 1fr; gap: 40px; }
+  .philosophy-grid { grid-template-columns: 1fr; gap: 0; }
+  .philosophy-card { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.08); padding: 48px 32px; }
+  .arts-showcase { grid-template-columns: 1fr; }
+  .arts-item:nth-child(1) { grid-column: 1; }
+  .arts-item:nth-child(2) { grid-column: 1; }
+  .arts-item:nth-child(3) { grid-column: 1; }
+  .heritage-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  section, #arts .section-header { padding-left: 24px; padding-right: 24px; }
+  .inventions-grid { grid-template-columns: 1fr; }
+  .dynasty-card { width: 130px; min-height: 260px; }
+  .intro-quote { padding: 24px 0 24px 24px; }
+  .arts-item { padding: 48px 32px; }
+  .hero-title { letter-spacing: 12px; }
+  #dynasties .section-header { padding-left: 24px; padding-right: 24px; }
+}
+
+/* ===== PARALLAX DECORATIVE ===== */
+.parallax-dot {
+  position: fixed; pointer-events: none; z-index: 0;
+  width: 100%; height: 100%; top: 0; left: 0;
+}
+.parallax-dot span {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold); opacity: 0.1;
+  border-radius: 50%;
+}
+</style>
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+
+<!-- ===== PARALLAX DOTS ===== -->
+<div class="parallax-dot" id="parallaxDots"></div>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">华夏</a>
+  <ul class="nav-links">
+    <li><a href="#intro">引言</a></li>
+    <li><a href="#dynasties">朝代</a></li>
+    <li><a href="#inventions">发明</a></li>
+    <li><a href="#philosophy">思想</a></li>
+    <li><a href="#arts">文艺</a></li>
+    <li><a href="#heritage">遗产</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-ink">
+    <div class="hero-ink-layer"></div>
+    <div class="hero-ink-layer"></div>
+    <div class="hero-ink-layer"></div>
+  </div>
+  <div class="hero-brush">
+    <div class="hero-brush-line"></div>
+    <div class="hero-brush-line"></div>
+    <div class="hero-brush-line"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">华 夏</h1>
+    <p class="hero-sub">五千年文明，源远流长</p>
+    <p class="hero-english">Five Millennia of Chinese Civilization</p>
+    <div class="hero-seal">史</div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== INTRODUCTION ===== -->
+<section id="intro">
+  <div class="reveal">
+    <p class="section-label">引言</p>
+    <h2 class="section-title">文明之源</h2>
+  </div>
+
+  <div class="intro-quote reveal reveal-delay-1">
+    中国者，聪明睿智之所居也，万物财用之所聚也，贤圣之所教也，仁义之所施也，诗书礼乐之所用也。
+    <cite>— 《诗经》风骨，千载传承</cite>
+  </div>
+
+  <div class="intro-body">
+    <div class="reveal reveal-delay-2">
+      <p>中国，一个拥有五千年悠久历史的文明古国，是东方文化的摇篮，也是世界文明史上唯一未曾中断的古老文明。从黄河之滨的远古部落到今日的现代化强国，这片土地承载着无数传奇与智慧。</p>
+      <p>中国文化以其独特的包容性与延续性著称。无论是汉字、诗歌、书画，还是哲学思想、建筑艺术、传统工艺，都在漫长的历史长河中不断演变、融合、创新，形成了博大精深的中华文明体系。</p>
+      <p>在这片古老的土地上，先贤们留下的智慧至今仍在启迪着后人，传统与现代在此交汇，共同谱写着一曲跨越千年的文明华章。</p>
+    </div>
+    <div class="intro-stat reveal reveal-delay-3">
+      <div class="intro-stat-number">5000+</div>
+      <div class="intro-stat-label">年文明史 · Years of Civilization</div>
+      <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(201,168,76,0.08);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+          <span style="font-size:13px;color:var(--text-muted);">朝代更迭</span>
+          <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);">24+ Dynasties</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+          <span style="font-size:13px;color:var(--text-muted);">汉字历史</span>
+          <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);">3,300+ Years</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="font-size:13px;color:var(--text-muted);">世界遗产</span>
+          <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);">57 Sites</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-brush-divider"></div>
+
+<!-- ===== DYNASTIES ===== -->
+<section id="dynasties">
+  <div class="section-header reveal">
+    <p class="section-label">历史长河</p>
+    <h2 class="section-title">王朝更迭</h2>
+    <p class="section-desc">从夏商周到明清，数千年的王朝兴衰构成了中华文明的主线。每一段历史都在这片土地上留下了深刻烙印。</p>
+  </div>
+
+  <div class="timeline-container reveal" id="timelineContainer">
+    <div class="timeline-track">
+      <div class="dynasty-card">
+        <div class="dynasty-name">夏</div>
+        <div class="dynasty-year">c. 2070–1600 BC</div>
+        <div class="dynasty-highlight">中国史书记载的第一个世袭王朝</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">商</div>
+        <div class="dynasty-year">c. 1600–1046 BC</div>
+        <div class="dynasty-highlight">甲骨文的诞生，信史的开端</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">周</div>
+        <div class="dynasty-year">1046–256 BC</div>
+        <div class="dynasty-highlight">礼乐制度的确立，诸子百家争鸣</div>
+      </div>
+      <div class="dynasty-card featured">
+        <div class="dynasty-name">秦</div>
+        <div class="dynasty-year">221–207 BC</div>
+        <div class="dynasty-highlight">首次大一统，书同文车同轨<br>⚑ 里程碑</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">汉</div>
+        <div class="dynasty-year">202 BC–220 AD</div>
+        <div class="dynasty-highlight">丝绸之路的开辟，汉文化的奠基</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">三国</div>
+        <div class="dynasty-year">220–280</div>
+        <div class="dynasty-highlight">英雄辈出，三国鼎立</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">晋</div>
+        <div class="dynasty-year">265–420</div>
+        <div class="dynasty-highlight">士族文化兴盛，书法艺术初绽</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">隋唐</div>
+        <div class="dynasty-year">581–907</div>
+        <div class="dynasty-highlight">盛世巅峰，万国来朝<br>⚑ 黄金时代</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">宋</div>
+        <div class="dynasty-year">960–1279</div>
+        <div class="dynasty-highlight">文人雅士，活字印刷，经济繁荣</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">元</div>
+        <div class="dynasty-year">1271–1368</div>
+        <div class="dynasty-highlight">横跨欧亚，多元文化交融</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">明</div>
+        <div class="dynasty-year">1368–1644</div>
+        <div class="dynasty-highlight">郑和下西洋，永乐大典</div>
+      </div>
+      <div class="dynasty-card">
+        <div class="dynasty-name">清</div>
+        <div class="dynasty-year">1644–1912</div>
+        <div class="dynasty-highlight">康乾盛世，终章落幕</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-brush-divider"></div>
+
+<!-- ===== INVENTIONS ===== -->
+<section id="inventions">
+  <div class="reveal">
+    <p class="section-label">智慧结晶</p>
+    <h2 class="section-title">四大发明</h2>
+    <p class="section-desc">中国古代科技文明的璀璨明珠，不仅改变了中国，更深刻地影响了整个世界历史的进程。</p>
+  </div>
+
+  <div class="inventions-grid">
+    <div class="invention-card reveal reveal-delay-1">
+      <span class="invention-icon">🜄</span>
+      <h3 class="invention-title">造纸术</h3>
+      <p class="invention-english">Papermaking</p>
+      <p class="invention-desc">东汉蔡伦改进造纸术，使纸张得以大规模生产。这一发明彻底改变了人类信息的记录与传播方式，为世界文明的发展奠定了重要基础。</p>
+    </div>
+    <div class="invention-card reveal reveal-delay-2">
+      <span class="invention-icon">⚜</span>
+      <h3 class="invention-title">印刷术</h3>
+      <p class="invention-english">Printing</p>
+      <p class="invention-desc">从雕版印刷到北宋毕昇发明活字印刷，这项技术革新推动了知识的普及与文化的传播，成为文艺复兴与科学革命的重要前提。</p>
+    </div>
+    <div class="invention-card reveal reveal-delay-3">
+      <span class="invention-icon">☿</span>
+      <h3 class="invention-title">火药</h3>
+      <p class="invention-english">Gunpowder</p>
+      <p class="invention-desc">唐代炼丹家偶然发现，后广泛应用于军事与民用领域。火药的西传深刻改变了世界战争形态与政治格局，推动了近代社会的变革。</p>
+    </div>
+    <div class="invention-card reveal reveal-delay-4">
+      <span class="invention-icon">༄</span>
+      <h3 class="invention-title">指南针</h3>
+      <p class="invention-english">Compass</p>
+      <p class="invention-desc">战国时期司南的雏形，宋代应用于航海。指南针指引着人类探索未知海域，开启了大航海时代，促进了全球范围内的交流与融合。</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-brush-divider"></div>
+
+<!-- ===== PHILOSOPHY ===== -->
+<section id="philosophy">
+  <div class="reveal">
+    <p class="section-label">思想光华</p>
+    <h2 class="section-title">哲学思想</h2>
+    <p class="section-desc">儒释道三家合一，构成了中国传统思想的核心。这些深邃的哲学思辨至今仍然影响着中国人的思维方式与价值取向。</p>
+  </div>
+
+  <div class="philosophy-grid">
+    <div class="philosophy-card reveal reveal-delay-1">
+      <span class="philosophy-symbol">儒</span>
+      <h3 class="philosophy-name">儒家</h3>
+      <p class="philosophy-english">Confucianism</p>
+      <div class="philosophy-quote">
+        己所不欲，勿施于人
+        <cite>— 孔子《论语》</cite>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-top:16px;">
+        以仁为核心，倡导礼义廉耻，注重道德修养与社会和谐。儒家思想深刻影响了东亚文明圈的政治制度、家庭伦理和教育体系。
+      </p>
+    </div>
+    <div class="philosophy-card reveal reveal-delay-2">
+      <span class="philosophy-symbol">道</span>
+      <h3 class="philosophy-name">道家</h3>
+      <p class="philosophy-english">Taoism</p>
+      <div class="philosophy-quote">
+        道可道，非常道；名可名，非常名
+        <cite>— 老子《道德经》</cite>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-top:16px;">
+        崇尚自然，主张无为而治。道家的朴素辩证法与对宇宙本源的探求，为中国哲学注入了深邃的形而上思辨与超脱的人生态度。
+      </p>
+    </div>
+    <div class="philosophy-card reveal reveal-delay-3">
+      <span class="philosophy-symbol">禅</span>
+      <h3 class="philosophy-name">佛家</h3>
+      <p class="philosophy-english">Buddhism</p>
+      <div class="philosophy-quote">
+        一切有为法，如梦幻泡影，如露亦如电
+        <cite>— 《金刚经》</cite>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-top:16px;">
+        自汉代传入中国后，佛教与本土文化相融合，形成了独具特色的中国佛教。禅宗的直指人心、见性成佛，深刻影响了中国的艺术与文学。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-brush-divider"></div>
+
+<!-- ===== ARTS ===== -->
+<section id="arts">
+  <div class="section-header reveal">
+    <p class="section-label">文脉流芳</p>
+    <h2 class="section-title">诗词书画</h2>
+    <p class="section-desc">中国的文学与艺术是中华文明最华美的篇章。从唐诗宋词到书法绘画，无数文人墨客用笔墨书写了不朽的传奇。</p>
+  </div>
+
+  <div class="arts-showcase">
+    <div class="arts-item reveal reveal-delay-1">
+      <p class="arts-category">诗歌 · Poetry</p>
+      <h3 class="arts-title">李白</h3>
+      <p class="arts-author">Li Bai · 701–762</p>
+      <div class="arts-poem">举头望明月，低头思故乡</div>
+      <p class="arts-text">唐代伟大的浪漫主义诗人，被誉为"诗仙"。他的诗歌豪放飘逸、想象瑰丽，现存诗作千余首，是中国文学史上最璀璨的明星之一。</p>
+    </div>
+    <div class="arts-item reveal reveal-delay-2">
+      <p class="arts-category">诗歌 · Poetry</p>
+      <h3 class="arts-title">杜甫</h3>
+      <p class="arts-author">Du Fu · 712–770</p>
+      <div class="arts-poem">安得广厦千万间，大庇天下寒士俱欢颜</div>
+      <p class="arts-text">唐代伟大的现实主义诗人，被尊为"诗圣"。他的诗作深刻地反映了唐朝由盛转衰的历史变迁，其家国情怀令人感佩。</p>
+    </div>
+    <div class="arts-item reveal reveal-delay-3">
+      <p class="arts-category">书法绘画 · Calligraphy & Painting</p>
+      <h3 class="arts-title">水墨丹青</h3>
+      <div style="display:flex;gap:48px;margin:24px 0;justify-content:center;flex-wrap:wrap;">
+        <div>
+          <div class="arts-poem" style="font-size:22px;">书</div>
+          <p style="font-size:13px;color:var(--text-muted);">王羲之《兰亭集序》<br>天下第一行书</p>
+        </div>
+        <div>
+          <div class="arts-poem" style="font-size:22px;">画</div>
+          <p style="font-size:13px;color:var(--text-muted);">张择端《清明上河图》<br>宋代风俗画巅峰</p>
+        </div>
+        <div>
+          <div class="arts-poem" style="font-size:22px;">印</div>
+          <p style="font-size:13px;color:var(--text-muted);">方寸之间<br>气象万千</p>
+        </div>
+      </div>
+      <p class="arts-text" style="max-width:600px;">中国书法与绘画同源，以笔墨纸砚为工具，追求"气韵生动"的艺术境界。书法的线条之美与绘画的意境之美相得益彰，共同构成了东方美学的核心。</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-brush-divider"></div>
+
+<!-- ===== HERITAGE ===== -->
+<section id="heritage">
+  <div class="reveal">
+    <p class="section-label">千年印记</p>
+    <h2 class="section-title">文化遗产</h2>
+    <p class="section-desc">从长城到故宫，从兵马俑到莫高窟，这些承载着中华文明记忆的文化遗产，是祖先留给世界的珍贵礼物。</p>
+  </div>
+
+  <div class="heritage-grid">
+    <div class="heritage-card reveal reveal-delay-1">
+      <div class="heritage-visual">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+          <path d="M0 100 L50 30 L80 70 L120 20 L160 60 L200 10 L240 50 L280 15 L320 55 L360 25 L400 80 L400 120 L0 120Z" fill="var(--vermillion)" opacity="0.3"/>
+          <path d="M0 90 L40 40 L70 80 L110 30 L150 70 L190 20 L230 60 L270 25 L310 65 L350 35 L400 90" stroke="var(--gold)" strokeWidth="1" fill="none" opacity="0.4"/>
+        </svg>
+      </div>
+      <h3 class="heritage-name">万里长城</h3>
+      <p class="heritage-location">The Great Wall</p>
+      <p class="heritage-desc">蜿蜒于崇山峻岭之间的巨龙，是人类建筑史上的奇迹。始建于春秋战国，历代修缮，总长超过两万公里，是中华民族坚韧不拔精神的象征。</p>
+    </div>
+    <div class="heritage-card reveal reveal-delay-2">
+      <div class="heritage-visual">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+          <rect x="0" y="20" width="400" height="80" fill="none" stroke="var(--gold)" strokeWidth="0.5" opacity="0.3"/>
+          <rect x="20" y="30" width="80" height="60" fill="var(--vermillion)" opacity="0.15" rx="2"/>
+          <rect x="110" y="25" width="60" height="70" fill="var(--gold)" opacity="0.1" rx="2"/>
+          <rect x="180" y="35" width="70" height="50" fill="var(--vermillion)" opacity="0.1" rx="2"/>
+          <rect x="260" y="20" width="50" height="80" fill="var(--gold)" opacity="0.1" rx="2"/>
+          <rect x="320" y="30" width="60" height="60" fill="var(--vermillion)" opacity="0.12" rx="2"/>
+          <path d="M20 30 L110 25 L180 35 L260 20 L320 30" stroke="var(--gold)" strokeWidth="1" fill="none" opacity="0.3"/>
+        </svg>
+      </div>
+      <h3 class="heritage-name">故宫</h3>
+      <p class="heritage-location">Forbidden City</p>
+      <p class="heritage-desc">北京中轴线上最壮丽的建筑群，明清两代皇家宫殿。九千余间房屋雕梁画栋，金碧辉煌，是中国古代建筑艺术的集大成之作。</p>
+    </div>
+    <div class="heritage-card reveal reveal-delay-3">
+      <div class="heritage-visual">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+          <circle cx="80" cy="60" r="40" fill="none" stroke="var(--gold)" strokeWidth="0.5" opacity="0.3"/>
+          <circle cx="80" cy="60" r="25" fill="none" stroke="var(--vermillion)" strokeWidth="0.5" opacity="0.3"/>
+          <circle cx="80" cy="60" r="10" fill="var(--gold)" opacity="0.15"/>
+          <circle cx="200" cy="60" r="40" fill="none" stroke="var(--gold)" strokeWidth="0.5" opacity="0.3"/>
+          <circle cx="200" cy="60" r="25" fill="none" stroke="var(--vermillion)" strokeWidth="0.5" opacity="0.3"/>
+          <circle cx="200" cy="60" r="10" fill="var(--gold)" opacity="0.15"/>
+          <circle cx="320" cy="60" r="40" fill="none" stroke="var(--gold)" strokeWidth="0.5" opacity="0.3"/>
+          <circle cx="320" cy="60" r="25" fill="none" stroke="var(--vermillion)" strokeWidth="0.5" opacity="0.3"/>
+          <circle cx="320" cy="60" r="10" fill="var(--gold)" opacity="0.15"/>
+          <path d="M120 60 L160 60" stroke="var(--gold)" strokeWidth="0.5" opacity="0.2"/>
+          <path d="M240 60 L280 60" stroke="var(--gold)" strokeWidth="0.5" opacity="0.2"/>
+        </svg>
+      </div>
+      <h3 class="heritage-name">兵马俑</h3>
+      <p class="heritage-location">Terracotta Army</p>
+      <p class="heritage-desc">秦始皇陵的守护者，数千尊真人大小、千人千面的陶俑，展示了秦代雕塑艺术的登峰造极，被誉为世界第八大奇迹。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-divider"></div>
+  <h3 class="footer-title">华夏文明</h3>
+  <p class="footer-text">Chinese Civilization · Enduring Through Millennia</p>
+  <div class="footer-divider"></div>
+  <p class="footer-text" style="font-size:12px;opacity:0.5;margin-top:8px;">
+    五千年文明史 · 公元2026
+  </p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== PARALLAX DOTS =====
+(function() {
+  const container = document.getElementById('parallaxDots');
+  for (let i = 0; i < 60; i++) {
+    const dot = document.createElement('span');
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.opacity = 0.02 + Math.random() * 0.08;
+    dot.style.width = dot.style.height = (1 + Math.random() * 2) + 'px';
+    container.appendChild(dot);
+  }
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 10;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+    container.style.transform = `translate(${x}px, ${y}px)`;
+  });
+})();
+
+// ===== NAVBAR SCROLL EFFECT =====
+(function() {
+  const nav = document.getElementById('navbar');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+})();
+
+// ===== REVEAL ON SCROLL =====
+(function() {
+  const reveals = document.querySelectorAll('.reveal');
+  if (!reveals.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+})();
+
+// ===== DYNASTY TIMELINE DRAG SCROLL =====
+(function() {
+  const container = document.getElementById('timelineContainer');
+  if (!container) return;
+
+  let isDown = false, startX, scrollLeft;
+
+  container.addEventListener('mousedown', (e) => {
+    isDown = true;
+    container.style.cursor = 'grabbing';
+    startX = e.pageX - container.offsetLeft;
+    scrollLeft = container.scrollLeft;
+  });
+  container.addEventListener('mouseleave', () => {
+    isDown = false;
+    container.style.cursor = 'grab';
+  });
+  container.addEventListener('mouseup', () => {
+    isDown = false;
+    container.style.cursor = 'grab';
+  });
+  container.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - container.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    container.scrollLeft = scrollLeft - walk;
+  });
+})();
+
+// ===== DYNASTY CARD CLICK =====
+document.querySelectorAll('.dynasty-card').forEach(card => {
+  card.addEventListener('click', function() {
+    this.classList.toggle('expanded');
+  });
+});
+
+// ===== SMOOTH SCROLL FOR NAV =====
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+console.log('华夏 · 中国历史文化 — 五千年文明之旅');
+</script>
+</body>
+</html>
